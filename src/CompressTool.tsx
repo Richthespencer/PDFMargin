@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Welcome from './Welcome';
 import { PDFDocument } from 'pdf-lib';
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import workerSrc from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url';
@@ -591,7 +592,11 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
 
   return (
     <div>
-      <main className="layout compress-layout">
+      {items.length === 0 ? (
+        <Welcome title={ui.choosePdf} tagline={ui.heroSubtitle} multiple disabled={isProcessing} onChange={handleFileInputChange} />
+      ) : null}
+
+      <main className={`layout compress-layout ${items.length > 0 ? 'is-revealed' : 'is-collapsed'}`}>
         <section className="panel controls-panel compress-controls-panel">
           <p className="sr-only" role="status">{status}</p>
 

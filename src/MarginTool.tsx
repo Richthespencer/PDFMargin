@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Welcome from './Welcome';
 import { PDFDocument, PDFPage, rgb } from 'pdf-lib';
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import workerSrc from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url';
@@ -1250,7 +1251,9 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
 
   return (
     <div>
-      <main className="layout">
+      {!fileBytes ? <Welcome title={ui.choosePdf} tagline={ui.heroSubtitle} onChange={handleFileChange} /> : null}
+
+      <main className={`layout ${fileBytes ? 'is-revealed' : 'is-collapsed'}`}>
         <section className="panel controls-panel">
           <p className="sr-only" role="status">{status}</p>
 

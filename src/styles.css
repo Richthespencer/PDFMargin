@@ -2301,3 +2301,63 @@ select {
 
 .move-toolbar-slot { min-height: 36px; }
 .preview-panel .panel-header:has(.pagewall-header-row) { margin-bottom: 4px; }
+
+/* ---- Welcome (empty) state + reveal animation ---- */
+.welcome {
+  max-width: 640px;
+  margin: 9vh auto 0;
+  display: grid;
+  gap: 22px;
+  text-align: center;
+  animation: welcome-in 0.5s var(--ease) both;
+}
+.welcome-tagline {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+.welcome-dropzone {
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 240px;
+  padding: 36px;
+  text-align: center;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.welcome-dropzone > div { justify-items: center; }
+.welcome-dropzone .file-dropzone-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  animation: welcome-float 3.2s ease-in-out infinite;
+}
+.welcome-dropzone .file-dropzone-icon svg { width: 30px; height: 30px; }
+.welcome-dropzone strong { font-size: 1.1rem; }
+.welcome-dropzone span { color: var(--text-muted); font-size: 0.9rem; }
+
+.layout.is-collapsed { display: none; }
+.layout.is-revealed { animation: layout-reveal 0.7s var(--ease) both; }
+.layout.is-revealed > :nth-child(1) { animation: panel-from-left 0.75s var(--ease) both; }
+.layout.is-revealed > :nth-child(2) { animation: panel-from-right 0.85s var(--ease) 0.08s both; }
+.layout.is-revealed .controls-panel > * { animation: fade-up 0.5s var(--ease) both; }
+.layout.is-revealed .controls-panel > *:nth-child(2) { animation-delay: 0.12s; }
+.layout.is-revealed .controls-panel > *:nth-child(3) { animation-delay: 0.18s; }
+.layout.is-revealed .controls-panel > *:nth-child(4) { animation-delay: 0.24s; }
+.layout.is-revealed .controls-panel > *:nth-child(5) { animation-delay: 0.3s; }
+.layout.is-revealed .controls-panel > *:nth-child(n+6) { animation-delay: 0.36s; }
+
+@keyframes welcome-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes welcome-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes layout-reveal { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes panel-from-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@keyframes panel-from-right { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome, .welcome-dropzone .file-dropzone-icon, .layout.is-revealed, .layout.is-revealed > *, .layout.is-revealed .controls-panel > * { animation: none !important; }
+}

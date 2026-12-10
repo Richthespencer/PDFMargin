@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Welcome from './Welcome';
 import { PDFDocument, degrees } from 'pdf-lib';
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import workerSrc from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url';
@@ -909,7 +910,25 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
 
   return (
     <div>
-      <main className="layout organize-layout">
+      {pages.length === 0 ? (
+        <Welcome
+          title={ui.chooseFiles}
+          tagline={ui.heroSubtitle}
+          hint={ui.chooseFilesHint}
+          multiple
+          disabled={isProcessing}
+          busyText={
+            isLoadingFiles && loadingProgress
+              ? ui.loadingProgress(loadingProgress.fileIndex, loadingProgress.totalFiles, loadingProgress.pageIndex, loadingProgress.totalPages)
+              : isProcessing
+                ? ui.choosingFiles
+                : undefined
+          }
+          onChange={handleFilesChange}
+        />
+      ) : null}
+
+      <main className={`layout organize-layout ${pages.length > 0 ? 'is-revealed' : 'is-collapsed'}`}>
         <section className="panel controls-panel">
           <p className="sr-only" role="status">{status}</p>
 
