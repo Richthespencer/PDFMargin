@@ -115,11 +115,6 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
     return items.find((item) => item.id === selectedItemId) ?? items[0];
   }, [items, selectedItemId]);
 
-  const totalPages = useMemo(
-    () => items.reduce((sum, item) => sum + item.pageCount, 0),
-    [items],
-  );
-
   const hasEncryptedItem = useMemo(
     () => items.some((item) => item.isEncrypted),
     [items],
@@ -596,27 +591,9 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
 
   return (
     <div>
-      <header className="hero">
-        <div className="hero-text">
-          <p className="eyebrow">{ui.eyebrow}</p>
-          <h1>{ui.heroTitle}</h1>
-          <p className="subtitle">{ui.heroSubtitle}</p>
-        </div>
-        <div className={`hero-card ${items.length > 0 ? 'is-ready' : ''}`} role="status">
-          <span className="hero-card-dot" aria-hidden="true" />
-          <div className="hero-card-text">
-            <span>{status}</span>
-            <strong>{items.length > 0 ? ui.filesLoaded(items.length, totalPages) : ui.filesNotLoaded}</strong>
-          </div>
-        </div>
-      </header>
-
       <main className="layout compress-layout">
         <section className="panel controls-panel compress-controls-panel">
-          <div className="panel-header">
-            <h2>{ui.panelTitle}</h2>
-            <p>{ui.panelDesc}</p>
-          </div>
+          <p className="sr-only" role="status">{status}</p>
 
           <label className={`file-dropzone ${items.length > 0 ? 'has-file' : ''}`}>
             <input
@@ -637,6 +614,7 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
             </div>
           </label>
 
+          {items.length > 0 ? (
           <div className="compress-queue-section">
             <div className="compress-queue-header">
               <span className="compress-section-label">
@@ -724,10 +702,9 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
                   );
                 })}
               </div>
-            ) : (
-              <div className="compress-queue-empty">{ui.filesNotLoaded}</div>
-            )}
+            ) : null}
           </div>
+          ) : null}
 
           <div className="compress-bottom-controls">
             <div className="compress-level-section">
@@ -775,6 +752,7 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
               </div>
             ) : null}
 
+            {aggregateStats.anyCompressed ? (
             <div className="summary-card compress-summary-card">
               <div className="compress-summary-row">
                 <span>{ui.summaryOriginal}</span>
@@ -795,6 +773,7 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
                 </strong>
               </div>
             </div>
+            ) : null}
 
             {items.length > 0 && hasEncryptedItem ? (
               <label className="encryption-checkbox-row">
@@ -847,7 +826,7 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
         <section className="panel preview-panel margin-preview-panel compress-preview-panel">
           <div className="panel-header">
             <div className="preview-header-row">
-              <h2>{ui.previewTitle}</h2>
+              {selectedItem ? (
               <div className="preview-nav">
                 <div className="range-chip-row" role="group" aria-label="Comparison mode">
                   <button
@@ -893,8 +872,8 @@ export default function CompressTool({ lang, onPdfLoadedChange }: CompressToolPr
                   {ui.previewNext}
                 </button>
               </div>
+              ) : null}
             </div>
-            <p>{ui.previewDesc}</p>
           </div>
 
           <div

@@ -403,7 +403,6 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
   const [customHeightMm, setCustomHeightMm] = useState(297);
   const [isPerSideOpen, setIsPerSideOpen] = useState(false);
   const [isPageRangeOpen, setIsPageRangeOpen] = useState(false);
-  const [isDownloadScopeOpen, setIsDownloadScopeOpen] = useState(false);
   const [margins, setMargins] = useState<MarginState>({
     top: 20,
     right: 20,
@@ -814,9 +813,7 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
     const isDarkTheme = theme === 'dark';
     // Background is left transparent so the themed preview stage (CSS) shows through.
 
-    const hasNegativeMargin =
-      previewMargins.top < 0 || previewMargins.right < 0 || previewMargins.bottom < 0 || previewMargins.left < 0;
-    const captionSpace = 34;
+    const captionSpace = 0;
     const pageMaxWidth = Math.max(260, containerWidth - 64);
     const pageMaxHeight = Math.max(220, containerHeight - 44 - captionSpace);
     const pageScale = Math.min(pageMaxWidth / pageSizePt.width, pageMaxHeight / pageSizePt.height);
@@ -879,15 +876,6 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
     bufferCtx.strokeStyle = isDarkTheme ? 'rgba(236, 235, 231, 0.28)' : 'rgba(29, 28, 25, 0.18)';
     bufferCtx.lineWidth = 1;
     bufferCtx.strokeRect(offsetX, offsetY, pageCssWidth, pageCssHeight);
-    if (!hasNegativeMargin) {
-      bufferCtx.fillStyle = isDarkTheme ? '#8b877d' : '#5f5c55';
-      bufferCtx.font = '13px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      bufferCtx.fillText(
-        ui.previewCanvasCaption(previewPageNumber, pageSizeMm.widthMm.toFixed(1), pageSizeMm.heightMm.toFixed(1)),
-        offsetX,
-        Math.min(containerHeight - 12, offsetY + pageCssHeight + 24),
-      );
-    }
     bufferCtx.restore();
 
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -1262,27 +1250,9 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
 
   return (
     <div>
-      <header className="hero">
-        <div className="hero-text">
-          <p className="eyebrow">PDF Margin Tool</p>
-          <h1>{ui.heroTitle}</h1>
-          <p className="subtitle">{ui.heroSubtitle}</p>
-        </div>
-        <div className={`hero-card ${pageCount > 0 ? 'is-ready' : ''}`} role="status">
-          <span className="hero-card-dot" aria-hidden="true" />
-          <div className="hero-card-text">
-            <span>{status}</span>
-            <strong>{pageCount > 0 ? ui.pagesLoaded(pageCount) : ui.pagesNotLoaded}</strong>
-          </div>
-        </div>
-      </header>
-
       <main className="layout">
         <section className="panel controls-panel">
-          <div className="panel-header">
-            <h2>{ui.panelTitle}</h2>
-            <p>{ui.panelDesc}</p>
-          </div>
+          <p className="sr-only" role="status">{status}</p>
 
           <label className={`file-dropzone ${fileName ? 'has-file' : ''}`}>
             <input type="file" accept="application/pdf,.pdf" onChange={handleFileChange} />
@@ -1396,9 +1366,7 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
                     value={margins.top}
                     onChange={(event) => applyUniformMargin(clamp(parseNumber(event.target.value), -200, 200))}
                   />
-                  <button type="button" onClick={() => applyUniformMargin(20)}>
-                    {ui.useCurrentMargin}
-                  </button>
+                  <span className="unit-suffix" aria-hidden="true">mm</span>
                 </div>
               </label>
 
@@ -1467,19 +1435,18 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
                 aria-expanded={isPageRangeOpen}
               >
                 <span>{ui.pageRangeSettings}</span>
+                <span className="collapsible-summary">{pageCount > 0 ? ui.selectedPages(selectedPageIndices.length) : ''}</span>
                 <svg className="collapsible-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
               {isPageRangeOpen ? (
                 <div className="collapsible-body">
-                  <label>
-                    <span>{ui.pageRange}</span>
-                    <input
-                      type="text"
-                      value={pageRangeInput}
-                      placeholder={ui.pageRangePlaceholder}
-                      onChange={(event) => setPageRangeInput(event.target.value)}
-                    />
-                  </label>
+                  <input
+                    type="text"
+                    value={pageRangeInput}
+                    placeholder={ui.pageRangePlaceholder}
+                    aria-label={ui.pageRange}
+                    onChange={(event) => setPageRangeInput(event.target.value)}
+                  />
 
                   <div className="range-chip-row" role="group" aria-label={ui.pageRange}>
                     <button type="button" className="range-chip" onClick={() => setPageRangeInput('')}>
@@ -1493,25 +1460,7 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
                     </button>
                   </div>
 
-                  <p className="muted-text range-hint">{ui.pageRangeHint}</p>
-                </div>
-              ) : null}
-            </div>
-
-            <div className="collapsible-section">
-              <button
-                type="button"
-                className="collapsible-toggle"
-                onClick={() => setIsDownloadScopeOpen((current) => !current)}
-                aria-expanded={isDownloadScopeOpen}
-              >
-                <span>{ui.downloadScopeSettings}</span>
-                <svg className="collapsible-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </button>
-              {isDownloadScopeOpen ? (
-                <div className="collapsible-body">
-                  <label>
-                    <span>{ui.downloadScope}</span>
+                  {pageRangeInput.trim() !== '' ? (
                     <div className="range-chip-row" role="radiogroup" aria-label={ui.downloadScope}>
                       <button
                         type="button"
@@ -1532,12 +1481,12 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
                         {ui.downloadAdjustedPages}
                       </button>
                     </div>
-                  </label>
+                  ) : null}
+
+                  <p className="muted-text range-hint">{ui.pageRangeHint}</p>
                 </div>
               ) : null}
             </div>
-
-            <p className="muted-text range-hint">{ui.selectedPages(selectedPageIndices.length)}</p>
           </div>
 
           {preset === 'Custom' ? (
@@ -1614,7 +1563,7 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
         <section className="panel preview-panel margin-preview-panel">
           <div className="panel-header">
             <div className="preview-header-row">
-              <h2>{ui.previewTitle}</h2>
+              {fileBytes ? (
               <div className="preview-nav" role="group" aria-label={ui.previewTitle}>
                 <button
                   type="button"
@@ -1646,8 +1595,8 @@ export default function MarginTool({ lang, theme, onPdfLoadedChange }: MarginToo
                   <span className="chip-label">{ui.previewNext}</span>
                 </button>
               </div>
+              ) : null}
             </div>
-            <p>{ui.previewDesc}</p>
           </div>
           <div
             className={`preview-wrap margin-preview-wrap ${isDragOverPreview ? 'is-drag-over' : ''} ${canDragPreview ? 'is-draggable' : ''} ${isPreviewDragging ? 'is-pointer-dragging' : ''}`}

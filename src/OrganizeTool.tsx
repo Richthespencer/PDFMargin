@@ -909,27 +909,9 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
 
   return (
     <div>
-      <header className="hero">
-        <div className="hero-text">
-          <p className="eyebrow">{ui.eyebrow}</p>
-          <h1>{ui.heroTitle}</h1>
-          <p className="subtitle">{ui.heroSubtitle}</p>
-        </div>
-        <div className={`hero-card ${totalPages > 0 ? 'is-ready' : ''}`} role="status">
-          <span className="hero-card-dot" aria-hidden="true" />
-          <div className="hero-card-text">
-            <span>{status}</span>
-            <strong>{totalPages > 0 ? ui.pagesLoaded(totalPages) : ui.pagesNotLoaded}</strong>
-          </div>
-        </div>
-      </header>
-
       <main className="layout organize-layout">
         <section className="panel controls-panel">
-          <div className="panel-header">
-            <h2>{ui.sectionFileTitle}</h2>
-            <p>{ui.sectionFileDesc}</p>
-          </div>
+          <p className="sr-only" role="status">{status}</p>
 
           <label className="file-dropzone">
             <input type="file" accept="application/pdf,.pdf" multiple onChange={handleFilesChange} disabled={isProcessing} />
@@ -941,7 +923,7 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
             </span>
             <div>
               <strong>{isProcessing ? ui.choosingFiles : ui.chooseFiles}</strong>
-              <span>{ui.chooseFilesHint}</span>
+              {pages.length === 0 ? <span>{ui.chooseFilesHint}</span> : null}
               {isLoadingFiles && loadingProgress ? (
                 <span className="loading-inline">
                   <span className="loading-dot" aria-hidden="true" />
@@ -956,6 +938,7 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
             </div>
           </label>
 
+          {pages.length > 0 ? (
           <div className="summary-card">
             <div>
               <span>{ui.uploadedFiles}</span>
@@ -966,6 +949,7 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
               <strong>{totalPages}</strong>
             </div>
           </div>
+          ) : null}
 
           {pages.length > 0 && encryptedSourceInfo.isEncrypted ? (
             <label className="encryption-checkbox-row">
@@ -993,21 +977,23 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
             </button>
           </div>
 
-          <button className="secondary-button" type="button" onClick={handleUndo} disabled={isProcessing || undoStack.length === 0}>
-            {ui.undoButton}
-          </button>
-
-          <button className="secondary-button" type="button" onClick={handleClearAll} disabled={isProcessing || pages.length === 0}>
-            {ui.clearAllButton}
-          </button>
+          <div className="secondary-action-row">
+            <button className="secondary-button" type="button" onClick={handleUndo} disabled={isProcessing || undoStack.length === 0}>
+              {ui.undoButton}
+            </button>
+            <button className="secondary-button" type="button" onClick={handleClearAll} disabled={isProcessing || pages.length === 0}>
+              {ui.clearAllButton}
+            </button>
+          </div>
 
           {error ? <p className="error-text">{error}</p> : null}
         </section>
 
         <section className="panel preview-panel">
+          {pages.length > 0 ? (
           <div className="panel-header">
             <div className="pagewall-header-row">
-              <h2>{ui.sectionPagesTitle}</h2>
+              <p className="pagewall-hint">{pages.length > 0 ? ui.sectionPagesDesc : ""}</p>
               <div className="move-toolbar-slot">
                 <div
                   className={`move-toolbar ${selectedCount > 0 ? '' : 'is-hidden'}`}
@@ -1054,8 +1040,8 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
                 </div>
               </div>
             </div>
-            <p>{ui.sectionPagesDesc}</p>
           </div>
+          ) : null}
 
           <div
             className={`organize-grid ${isDragOverPageWall ? 'is-drag-over' : ''}`}

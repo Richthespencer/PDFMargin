@@ -687,7 +687,7 @@ button {
 
 .file-dropzone {
   position: relative;
-  margin-top: 18px;
+  margin-top: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1704,7 +1704,7 @@ select {
 }
 
 .compress-controls-panel .file-dropzone {
-  margin-top: 14px;
+  margin-top: 0;
 }
 
 .compress-queue-section {
@@ -2258,3 +2258,46 @@ select {
     justify-content: flex-start;
   }
 }
+
+/* ---- Simplification pass ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.unit-suffix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--text-muted, #77746b);
+  font-weight: 600;
+}
+.collapsible-summary {
+  margin-left: auto;
+  margin-right: 8px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted, #77746b);
+}
+.secondary-action-row {
+  display: flex;
+  gap: 10px;
+}
+.secondary-action-row .secondary-button {
+  flex: 1;
+}
+
+.preview-header-row { justify-content: flex-end; }
+.preview-panel .panel-header:has(.preview-nav) { margin-bottom: 14px; }
+.compress-layout .panel-header p { display: none; }
+
+.pagewall-hint { margin: 0; align-self: center; color: var(--text-muted); font-size: 0.88rem; }
+
+.move-toolbar-slot { min-height: 36px; }
+.preview-panel .panel-header:has(.pagewall-header-row) { margin-bottom: 4px; }
