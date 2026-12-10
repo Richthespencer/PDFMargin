@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — Marges, Organisation et Compression PDF",
+    "description": "Nom de l'extension"
+  },
+  "appDesc": {
+    "message": "Studio PDF 100% local : ajoutez des marges d'impression, réorganisez ou supprimez des pages, et réduisez la taille des fichiers.",
+    "description": "Description de l'extension"
+  },
+  "actionTitle": {
+    "message": "Ouvrir PDFMargin",
+    "description": "Info-bulle de l'icône"
+  }
+}

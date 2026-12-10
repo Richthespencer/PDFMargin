@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — Márgenes, Organización y Compresión de PDF",
+    "description": "Nombre de la extensión"
+  },
+  "appDesc": {
+    "message": "Herramienta local de PDF: añade márgenes para impresión, reordena y elimina páginas, y comprime el tamaño sin subir archivos.",
+    "description": "Descripción de la extensión"
+  },
+  "actionTitle": {
+    "message": "Abrir PDFMargin",
+    "description": "Información sobre herramientas del icono"
+  }
+}

@@ -34,3 +34,4 @@ await cp(distDir, outputDir, { recursive: true });
 await cp(resolve(extensionDir, 'manifest.json'), resolve(outputDir, 'manifest.json'));
 await cp(resolve(extensionDir, 'background.js'), resolve(outputDir, 'background.js'));
 await cp(resolve(extensionDir, 'icons'), resolve(outputDir, 'icons'), { recursive: true });
+await cp(resolve(extensionDir, '_locales'), resolve(outputDir, '_locales'), { recursive: true });

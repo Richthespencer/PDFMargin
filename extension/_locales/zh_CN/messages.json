@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — PDF 边距调整、页面整理与体积压缩",
+    "description": "扩展名称"
+  },
+  "appDesc": {
+    "message": "纯本地运行的 PDF 工具箱：调整打印留白防裁切、自由合并旋转删除页面、一键高效压缩 PDF 文件。",
+    "description": "扩展描述"
+  },
+  "actionTitle": {
+    "message": "打开 PDFMargin",
+    "description": "扩展图标悬停提示"
+  }
+}

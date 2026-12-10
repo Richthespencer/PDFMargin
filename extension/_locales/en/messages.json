@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — PDF Margin, Organize & Compress Studio",
+    "description": "The name of the extension."
+  },
+  "appDesc": {
+    "message": "Local-first PDF studio: add print margins, reorder/rotate/delete pages, and compress file size without uploading files.",
+    "description": "The description of the extension."
+  },
+  "actionTitle": {
+    "message": "Open PDFMargin",
+    "description": "Tooltip for the extension action icon."
+  }
+}

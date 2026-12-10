@@ -18,13 +18,24 @@ export function isSupportedLang(value: string | null | undefined): value is Lang
 }
 
 export function detectBrowserLang(): Lang {
-  const candidates =
-    typeof navigator !== 'undefined'
-      ? [
-          ...(Array.isArray(navigator.languages) ? navigator.languages : []),
-          navigator.language || (navigator as { userLanguage?: string }).userLanguage || '',
-        ]
-      : [];
+  const candidates: string[] = [];
+  try {
+    const chromeApi = (globalThis as unknown as { chrome?: { i18n?: { getUILanguage?: () => string } } }).chrome;
+    const chromeUiLang = chromeApi?.i18n?.getUILanguage?.();
+    if (chromeUiLang) {
+      candidates.push(chromeUiLang);
+    }
+  } catch {}
+
+  if (typeof navigator !== 'undefined') {
+    if (Array.isArray(navigator.languages)) {
+      candidates.push(...navigator.languages);
+    }
+    const navLang = navigator.language || (navigator as { userLanguage?: string }).userLanguage;
+    if (navLang) {
+      candidates.push(navLang);
+    }
+  }
 
   for (const raw of candidates) {
     const tag = raw.toLowerCase();

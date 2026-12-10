@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — PDF 邊距調整、頁面整理與體積壓縮",
+    "description": "擴充功能名稱"
+  },
+  "appDesc": {
+    "message": "純本機運行的 PDF 工具箱：調整列印留白防裁切、自由合併旋轉刪除頁面、一鍵高效壓縮 PDF 檔案。",
+    "description": "擴充功能描述"
+  },
+  "actionTitle": {
+    "message": "開啟 PDFMargin",
+    "description": "擴充功能圖示懸停提示"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — 余白調整・ページ整理・PDF圧縮",
+    "description": "拡張機能の名前"
+  },
+  "appDesc": {
+    "message": "ブラウザ完結型のPDFツール：印刷用余白の調整、ページの並び替え・回転・削除、ファイルサイズの軽量化に対応。",
+    "description": "拡張機能の説明"
+  },
+  "actionTitle": {
+    "message": "PDFMargin を開く",
+    "description": "アクションアイコンのツールチップ"
+  }
+}

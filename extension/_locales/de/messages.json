@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — Seitenränder, Organisation und PDF-Komprimierung",
+    "description": "Name der Erweiterung"
+  },
+  "appDesc": {
+    "message": "100% lokales PDF-Tool: Seitenränder für den Druck anpassen, Seiten sortieren oder löschen und PDF-Dateigröße reduzieren.",
+    "description": "Beschreibung der Erweiterung"
+  },
+  "actionTitle": {
+    "message": "PDFMargin öffnen",
+    "description": "Tooltip für das Aktionssymbol"
+  }
+}

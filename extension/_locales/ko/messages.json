@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "PDFMargin — 여백 조정 · 페이지 정렬 · 용량 압축",
+    "description": "확장 프로그램 이름"
+  },
+  "appDesc": {
+    "message": "로컬에서 100% 실행되는 PDF 도구: 인쇄 여백 추가, 페이지 재정렬 및 회전/삭제, PDF 용량 압축 지원.",
+    "description": "확장 프로그램 설명"
+  },
+  "actionTitle": {
+    "message": "PDFMargin 열기",
+    "description": "작업 아이콘 툴팁"
+  }
+}
