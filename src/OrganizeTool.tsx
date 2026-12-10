@@ -1161,7 +1161,9 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
                       </button>
                       <button
                         type="button"
-                        className={`range-chip ${pendingDeleteId === page.id ? 'danger-confirm' : ''}`}
+                        className={`range-chip icon-chip ${pendingDeleteId === page.id ? 'danger-confirm is-confirming' : ''}`}
+                        aria-label={pendingDeleteId === page.id ? ui.confirmRemove : ui.remove}
+                        title={pendingDeleteId === page.id ? ui.confirmRemove : ui.remove}
                         onClick={(event) => {
                           event.stopPropagation();
                           if (pendingDeleteId === page.id) {
@@ -1171,7 +1173,17 @@ export default function OrganizeTool({ lang, onPdfLoadedChange }: OrganizeToolPr
                           setPendingDeleteId(page.id);
                         }}
                       >
-                        {pendingDeleteId === page.id ? ui.confirmRemove : ui.remove}
+                        {pendingDeleteId === page.id ? (
+                          <svg viewBox="0 0 24 24" className="icon-rotate" aria-hidden="true">
+                            <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" className="icon-rotate" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12M10 11v6M14 11v6" />
+                            </g>
+                          </svg>
+                        )}
                       </button>
                     </div>
                   </div>
